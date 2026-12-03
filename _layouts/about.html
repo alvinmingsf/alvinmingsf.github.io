@@ -51,6 +51,10 @@ layout: default
       {% include news.html %}
     {% endif %}
 
+    {% if page.recent_works %}
+      {% include recent_works.html %}
+    {% endif %}
+
     {% if page.selected_papers %}
       {% include selected_papers.html %}
     {% endif %}

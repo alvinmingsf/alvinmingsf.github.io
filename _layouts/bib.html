@@ -46,6 +46,9 @@
               {% assign author_is_self = true %}
             {% endif %}
           {% endif %}
+          {% if entry.nohighlight %}
+            {% assign author_is_self = false %}
+          {% endif %}
           {% assign coauthor_url = nil %}
           {% if site.data.coauthors[author.last] %}
             {% for coauthor in site.data.coauthors[author.last] %}
