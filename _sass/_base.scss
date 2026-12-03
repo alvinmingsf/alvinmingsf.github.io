@@ -69,8 +69,24 @@ blockquote {
   }
 }
 
-.profile-toggle {
-  cursor: pointer;
+// Second profile photo, faded in on hover (tap toggles on touch screens)
+.profile-swap {
+  position: relative;
+}
+.profile-swap .profile-alt {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.profile-swap.show-alt .profile-alt {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .profile-swap:hover .profile-alt {
+    opacity: 1;
+  }
 }
 
 @media (max-width: 575px) {

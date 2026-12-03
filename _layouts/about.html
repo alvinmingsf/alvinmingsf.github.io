@@ -16,11 +16,10 @@ layout: default
     <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
       {% if page.profile.image %}
         {% if page.profile.image_alt %}
-        <img class="img-fluid z-depth-1 rounded profile-toggle" alt="Profile photo (click to switch)" title="Click to switch photo"
-             src="{{ page.profile.image | prepend: '/assets/img/' | relative_url }}"
-             data-alt="{{ page.profile.image_alt | prepend: '/assets/img/' | relative_url }}"
-             onclick="var a=this.getAttribute('data-alt');this.setAttribute('data-alt',this.getAttribute('src'));this.setAttribute('src',a);">
-        <link rel="preload" as="image" href="{{ page.profile.image_alt | prepend: '/assets/img/' | relative_url }}">
+        <div class="profile-swap" onclick="if (window.matchMedia('(hover: none)').matches) this.classList.toggle('show-alt');">
+          <img class="img-fluid z-depth-1 rounded" alt="Profile photo" src="{{ page.profile.image | prepend: '/assets/img/' | relative_url }}">
+          <img class="img-fluid z-depth-1 rounded profile-alt" alt="" aria-hidden="true" src="{{ page.profile.image_alt | prepend: '/assets/img/' | relative_url }}">
+        </div>
         {% else %}
         <img class="img-fluid z-depth-1 rounded" src="{{ page.profile.image | prepend: '/assets/img/' | relative_url }}">
         {% endif %}

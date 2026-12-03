@@ -7,7 +7,7 @@ description: <b>Contact:</b> alvinming5 [at] gmail [dot] com
 profile:
   align: right
   image: profile_1.jpg
-  image_alt: profile_2.jpg  # shown when the photo is clicked
+  image_alt: profile_2.jpg  # shown on mouse hover (tap on phones)
   <!-- address: >
     <p> Salesforce AI Research </p>
     <p> ✉️ alvinming5@gmail.com</p> -->
