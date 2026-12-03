@@ -69,9 +69,19 @@ blockquote {
   }
 }
 
+.profile-toggle {
+  cursor: pointer;
+}
+
+@media (max-width: 575px) {
+  .profile img {
+    max-width: 60%;
+  }
+}
+
 @media (min-width: 576px) {
   .profile {
-    width: 30%;
+    width: 24%;
     .address {
       p { display: block; }
     }
