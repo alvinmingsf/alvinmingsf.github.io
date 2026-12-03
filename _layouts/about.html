@@ -16,6 +16,13 @@ layout: default
     <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
       {% if page.profile.image %}
         {% if page.profile.image_alt %}
+        <style>
+          /* Second profile photo, faded in on hover (tap toggles on touch screens) */
+          .profile-swap { position: relative; }
+          .profile-swap .profile-alt { position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 0.25s ease; }
+          .profile-swap.show-alt .profile-alt { opacity: 1; }
+          @media (hover: hover) { .profile-swap:hover .profile-alt { opacity: 1; } }
+        </style>
         <div class="profile-swap" onclick="if (window.matchMedia('(hover: none)').matches) this.classList.toggle('show-alt');">
           <img class="img-fluid z-depth-1 rounded" alt="Profile photo" src="{{ page.profile.image | prepend: '/assets/img/' | relative_url }}">
           <img class="img-fluid z-depth-1 rounded profile-alt" alt="" aria-hidden="true" src="{{ page.profile.image_alt | prepend: '/assets/img/' | relative_url }}">
